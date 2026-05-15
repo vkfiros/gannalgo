@@ -1,0 +1,339 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.05 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.08 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.08 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.78 0.13 180);
+  --primary-foreground: oklch(0.05 0 0);
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.78 0.13 180);
+  --accent-foreground: oklch(0.05 0 0);
+  --destructive: oklch(0.6 0.24 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.13 180);
+  --success: oklch(0.7 0.18 145);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px rgba(255,255,255,0.85);
+    color: transparent;
+  }
+
+  .text-stroke-teal {
+    -webkit-text-stroke: 2px #2DD4BF;
+    color: transparent;
+  }
+
+  .text-teal {
+    color: #2DD4BF;
+  }
+
+  .bg-teal {
+    background-color: #2DD4BF;
+  }
+
+  .border-teal {
+    border-color: #2DD4BF;
+  }
+}
+
+/* Starfield */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+}
+
+/* Trading overlays */
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes signalFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(1.4); }
+}
+@keyframes chartDrawIn {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes chartDraw {
+  0%   { stroke-dashoffset: 1200; opacity: 0; }
+  15%  { opacity: 0.15; }
+  70%  { stroke-dashoffset: 0; opacity: 0.15; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes loadBar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes navSlideDown {
+  from { transform: translateY(-120%); }
+  to   { transform: translateY(0); }
+}
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(45,212,191,0.2); }
+  50%      { box-shadow: 0 0 28px rgba(45,212,191,0.45); }
+}
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+/* Hover utilities */
+.btn-teal {
+  position: relative;
+  transition: box-shadow 0.3s ease, letter-spacing 0.3s ease, transform 0.2s ease;
+}
+.btn-teal:hover {
+  box-shadow: 0 0 60px rgba(45,212,191,0.4), 0 0 30px rgba(45,212,191,0.3);
+  letter-spacing: 0.08em;
+}
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.btn-shimmer:hover::after { animation: shimmerSweep 0.8s ease-out; }
+
+.btn-ghost {
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.btn-ghost:hover {
+  background: rgba(45,212,191,0.05);
+  border-color: #2DD4BF !important;
+  color: #2DD4BF;
+}
+
+.cta-pulse { animation: ctaPulse 2.4s ease-in-out infinite; }
+.nav-slide { animation: navSlideDown 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+.feature-card {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.feature-card::before {
+  content: ""; position: absolute; top: 0; left: 50%; height: 1px; width: 0;
+  background: #2DD4BF; transform: translateX(-50%);
+  transition: width 0.4s ease;
+}
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(45,212,191,0.25);
+  border-color: rgba(45,212,191,0.35) !important;
+}
+.feature-card:hover::before { width: 100%; }
+.feature-card:hover .feature-num { color: rgba(45,212,191,0.4) !important; }
+
+.price-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.price-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(45,212,191,0.3);
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.nav-link::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px;
+  width: 4px; height: 4px; border-radius: 50%; background: #2DD4BF;
+  transform: translate(-50%, 0) scale(0);
+  transition: transform 0.2s ease;
+}
+.nav-link:hover { transform: translateY(-1px); color: #2DD4BF; }
+.nav-link:hover::after { transform: translate(-50%, 0) scale(1); }
+
+/* Redesign additions */
+@keyframes scrollDown {
+  0%   { transform: translateY(-4px); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+@keyframes borderRotate {
+  to { --angle: 360deg; }
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-frame {
+  position: relative;
+  background: linear-gradient(#0c0c0c, #0c0c0c) padding-box,
+    conic-gradient(from var(--angle), rgba(45,212,191,0.05), #2DD4BF, rgba(45,212,191,0.05) 60%) border-box;
+  border: 1px solid transparent;
+  animation: borderRotate 6s linear infinite;
+}
+.live-card-glow {
+  box-shadow: 0 0 0 1px rgba(45,212,191,0.6), 0 0 60px -10px rgba(45,212,191,0.5);
+  animation: ctaPulse 3s ease-in-out infinite;
+}
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gannFadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes gannFadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes lineDraw {
+  from { width: 0; }
+  to   { width: 120px; }
+}
+@keyframes comingSoonPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%      { transform: scale(1.15); opacity: 1; }
+}
+@keyframes comingSoonFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes particleFloat {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 0.8; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Hero motion graphics */
+@keyframes blobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(8vw, 4vh) scale(1.1); }
+  66%      { transform: translate(-6vw, -3vh) scale(0.95); }
+}
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 60px; }
+}
+@keyframes shootingStar {
+  0%   { transform: translate(0,0) rotate(20deg); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate(60vw, 22vh) rotate(20deg); opacity: 0; }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(45,212,191,0.35)); }
+  50%      { filter: drop-shadow(0 0 60px rgba(45,212,191,0.7)); }
+}
+@keyframes sweepRight {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* Magnetic card hover */
+.tilt-card {
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
+}
+.tilt-card:hover {
+  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+  box-shadow: 0 30px 80px -20px rgba(45,212,191,0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
